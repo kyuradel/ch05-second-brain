@@ -1,4 +1,4 @@
-# ch05-silicon-valley-vibe-coding-technique
+# ch05-second-brain
 
 Claude Code로 운영하는 Obsidian 기반 "세컨드 브레인" 위키입니다. AI/LLM 엔지니어링 관련 자료(유튜브 스크립트, 아티클 등)를 모아두고, 에이전트가 이를 지식베이스로 정리·유지보수하는 과정을 보여주는 데모입니다.
 
