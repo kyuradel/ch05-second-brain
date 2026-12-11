@@ -1,0 +1,105 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="raw/ 원본은 ingest로 wiki/ 페이지가 되고, query는 wiki를 먼저 검색하다가 세부 확인시 raw로 돌아가며, lint는 wiki 내부 링크 무결성을 점검한다.">
+  <style>
+    .box { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.5; }
+    .boundary { fill: none; stroke: #57606a; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .accent { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .title { fill: #1f2328; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .subtitle { fill: #57606a; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; }
+    .label { fill: #1f2328; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; }
+    .labelMuted { fill: #57606a; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; }
+    .boundaryLabel { fill: #57606a; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; }
+    .arrow { stroke: #1f2328; stroke-width: 1.5; fill: none; }
+    .arrowDashed { stroke: #57606a; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .arrowThin { stroke: #57606a; stroke-width: 1.2; fill: none; }
+    .arrowHead { fill: #1f2328; }
+    .arrowHeadMuted { fill: #57606a; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #161b22; stroke: #c9d1d9; }
+      .boundary { stroke: #8b949e; }
+      .accent { fill: #0b2b3c; stroke: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .subtitle { fill: #8b949e; }
+      .label { fill: #e6edf3; }
+      .labelMuted { fill: #8b949e; }
+      .boundaryLabel { fill: #8b949e; }
+      .arrow { stroke: #e6edf3; }
+      .arrowDashed { stroke: #8b949e; }
+      .arrowThin { stroke: #8b949e; }
+      .arrowHead { fill: #e6edf3; }
+      .arrowHeadMuted { fill: #8b949e; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowHead" />
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowHeadMuted" />
+    </marker>
+  </defs>
+
+  <!-- wiki boundary -->
+  <rect x="300" y="40" width="400" height="460" rx="10" class="boundary" />
+  <text x="320" y="63" class="boundaryLabel">wiki/</text>
+
+  <!-- lint self-loop on wiki boundary -->
+  <path d="M 500,40 C 500,8 560,8 560,40" class="arrowThin" marker-end="url(#arrowMuted)" />
+  <text x="530" y="18" text-anchor="middle" class="labelMuted">lint: 끊긴 링크 · 고아 점검</text>
+
+  <!-- raw box -->
+  <rect x="40" y="90" width="160" height="90" rx="8" class="box" />
+  <text x="120" y="128" text-anchor="middle" class="title">raw/</text>
+  <text x="120" y="148" text-anchor="middle" class="subtitle">원본 자료</text>
+  <text x="120" y="163" text-anchor="middle" class="subtitle">읽기 전용 · 수정 안 함</text>
+
+  <!-- Source box -->
+  <rect x="330" y="90" width="150" height="60" rx="8" class="accent" />
+  <text x="405" y="113" text-anchor="middle" class="title">Source</text>
+  <text x="405" y="133" text-anchor="middle" class="subtitle">원본 1건 = 페이지 1개</text>
+
+  <!-- satellite type boxes -->
+  <rect x="580" y="70" width="100" height="50" rx="8" class="box" />
+  <text x="630" y="100" text-anchor="middle" class="title" style="font-size:13px">Concept</text>
+
+  <rect x="580" y="140" width="100" height="50" rx="8" class="box" />
+  <text x="630" y="170" text-anchor="middle" class="title" style="font-size:13px">Model</text>
+
+  <rect x="580" y="210" width="100" height="50" rx="8" class="box" />
+  <text x="630" y="240" text-anchor="middle" class="title" style="font-size:13px">Person</text>
+
+  <rect x="580" y="280" width="100" height="50" rx="8" class="box" />
+  <text x="630" y="310" text-anchor="middle" class="title" style="font-size:13px">Company</text>
+
+  <!-- Index/Home box -->
+  <rect x="330" y="400" width="150" height="60" rx="8" class="box" />
+  <text x="405" y="423" text-anchor="middle" class="title" style="font-size:13px">Index / Home</text>
+  <text x="405" y="443" text-anchor="middle" class="subtitle">전체 색인 · 진입점</text>
+
+  <!-- external query box -->
+  <rect x="760" y="430" width="160" height="60" rx="8" class="box" />
+  <text x="840" y="453" text-anchor="middle" class="title" style="font-size:13px">사용자 질문</text>
+  <text x="840" y="473" text-anchor="middle" class="subtitle">/wiki-query</text>
+
+  <!-- raw -> Source : ingest -->
+  <line x1="200" y1="125" x2="326" y2="115" class="arrow" marker-end="url(#arrow)" />
+  <text x="263" y="108" text-anchor="middle" class="label">ingest</text>
+
+  <!-- Source -> raw : query 세부 확인 (dashed, reverse) -->
+  <line x1="326" y1="140" x2="200" y2="150" class="arrowDashed" marker-end="url(#arrowMuted)" />
+  <text x="263" y="168" text-anchor="middle" class="labelMuted">세부 확인 (query)</text>
+
+  <!-- Source -> satellites : wikilink fan-out -->
+  <line x1="480" y1="115" x2="576" y2="95" class="arrowThin" marker-end="url(#arrowMuted)" />
+  <text x="528" y="90" text-anchor="middle" class="labelMuted">[[wikilink]]</text>
+  <line x1="480" y1="120" x2="576" y2="165" class="arrowThin" marker-end="url(#arrowMuted)" />
+  <line x1="480" y1="125" x2="576" y2="235" class="arrowThin" marker-end="url(#arrowMuted)" />
+  <line x1="480" y1="130" x2="576" y2="300" class="arrowThin" marker-end="url(#arrowMuted)" />
+
+  <!-- Source -> Index/Home : 등록 -->
+  <line x1="405" y1="150" x2="405" y2="396" class="arrow" marker-end="url(#arrow)" />
+  <text x="420" y="278" text-anchor="start" class="label">색인 등록</text>
+
+  <!-- 질문 -> wiki boundary : query 1차 검색 -->
+  <line x1="758" y1="450" x2="486" y2="425" class="arrow" marker-end="url(#arrow)" />
+  <text x="660" y="440" text-anchor="middle" class="label">query: wiki 먼저 검색</text>
+</svg>

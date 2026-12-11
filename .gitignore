@@ -1,0 +1,4 @@
+# Obsidian local UI state / installed plugin code (reproducible, noisy diffs)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/

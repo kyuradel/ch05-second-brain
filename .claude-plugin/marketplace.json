@@ -1,0 +1,16 @@
+{
+  "name": "second-brain-wiki-marketplace",
+  "description": "kyuradel의 second-brain wiki vault용 팀 플러그인 마켓플레이스",
+  "owner": {
+    "name": "kyuradel",
+    "email": "kyuradel@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "second-brain-wiki",
+      "source": "./",
+      "description": "Karpathy LLM Wiki 패턴(raw/ + wiki/ + schema.md)을 따르는 second-brain vault를 위한 ingest · query · lint · 지식 커버리지 지도 커맨드 모음",
+      "version": "1.0.0"
+    }
+  ]
+}

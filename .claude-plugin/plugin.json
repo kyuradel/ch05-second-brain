@@ -1,0 +1,12 @@
+{
+  "name": "second-brain-wiki",
+  "description": "Karpathy LLM Wiki 패턴(raw/ + wiki/ + schema.md)을 따르는 second-brain vault를 위한 ingest · query · lint · 지식 커버리지 지도 커맨드 모음",
+  "version": "1.0.0",
+  "author": {
+    "name": "kyuradel",
+    "email": "kyuradel@gmail.com"
+  },
+  "homepage": "https://github.com/kyuradel/ch05-silicon-valley-vibe-coding-technique",
+  "repository": "https://github.com/kyuradel/ch05-silicon-valley-vibe-coding-technique",
+  "keywords": ["second-brain", "wiki", "obsidian", "ingest", "knowledge-base"]
+}
